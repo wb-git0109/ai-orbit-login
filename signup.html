@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit ID Sign Up</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell signup-shell" data-theme="forge">
+      <section class="stage" aria-label="互动星图注册页">
+        <canvas id="starfield" aria-hidden="true"></canvas>
+        <div class="orbital-ui" aria-hidden="true">
+          <button class="node node-a" type="button" data-node="focus" title="拖动或点击改变身份星图"></button>
+          <button class="node node-b" type="button" data-node="flow" title="拖动或点击改变身份星图"></button>
+          <button class="node node-c" type="button" data-node="spark" title="拖动或点击改变身份星图"></button>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">New Creator Signal</p>
+          <h1>Join Orbit</h1>
+          <p class="intro">创建你的知识身份。选择创作模式、填写账号信息，星图会为新的内容轨道生成初始同步信号。</p>
+        </div>
+      </section>
+
+      <aside class="login-panel" aria-label="注册">
+        <a class="signup-link" href="./index.html">Log in</a>
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Account Forge</p>
+            <h2>注册账户</h2>
+          </div>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="切换视觉主题" title="切换视觉主题">
+            <span class="theme-icon"></span>
+          </button>
+        </div>
+
+        <form id="loginForm" data-flow="signup">
+          <label class="avatar-uploader">
+            <input id="avatarInput" name="avatar" type="file" accept="image/*" />
+            <span class="avatar-preview" id="avatarPreview" aria-hidden="true">
+              <span>+</span>
+            </span>
+            <span class="avatar-copy">
+              <strong>上传头像</strong>
+              <small>支持 JPG、PNG、WebP</small>
+            </span>
+          </label>
+
+          <label>
+            <span>昵称</span>
+            <input id="displayName" name="displayName" type="text" placeholder="你的创作者名称" autocomplete="name" required />
+          </label>
+          <label>
+            <span>邮箱</span>
+            <input id="email" name="email" type="email" placeholder="creator@example.com" autocomplete="email" required />
+          </label>
+          <label>
+            <span>创建密钥</span>
+            <input id="password" name="password" type="password" placeholder="至少 6 位字符" minlength="6" autocomplete="new-password" required />
+          </label>
+
+          <div class="mode-row" aria-label="注册模式">
+            <button class="mode active" type="button" data-mode="creator">创作者</button>
+            <button class="mode" type="button" data-mode="researcher">研究员</button>
+            <button class="mode" type="button" data-mode="curator">策展人</button>
+          </div>
+
+          <div class="signal-card">
+            <div class="signal-copy">
+              <span>账户成形率</span>
+              <strong id="syncValue">37%</strong>
+            </div>
+            <div class="signal-track">
+              <div id="syncBar"></div>
+            </div>
+          </div>
+
+          <button class="submit" type="submit">
+            <span>创建 Orbit</span>
+            <span class="arrow">↗</span>
+          </button>
+          <p class="status" id="status" role="status">填写信息并拖动星图节点，生成你的知识身份。</p>
+        </form>
+      </aside>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

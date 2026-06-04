@@ -1,0 +1,9 @@
+{
+  "name": "ai-orbit-login",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A creative interactive AI-themed login page.",
+  "scripts": {
+    "dev": "node server.js"
+  }
+}

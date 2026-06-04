@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit ID Login</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell" data-theme="aurora">
+      <section class="stage" aria-label="互动星图登录页">
+        <canvas id="starfield" aria-hidden="true"></canvas>
+        <div class="orbital-ui" aria-hidden="true">
+          <button class="node node-a" type="button" data-node="focus" title="拖动或点击改变身份星图"></button>
+          <button class="node node-b" type="button" data-node="flow" title="拖动或点击改变身份星图"></button>
+          <button class="node node-c" type="button" data-node="spark" title="拖动或点击改变身份星图"></button>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">AI Knowledge Studio</p>
+          <h1>Orbit ID</h1>
+          <p class="intro">把你的身份校准到知识星图里。移动光点、输入账号，页面会跟着你的节奏生成不同的登录能量场。</p>
+        </div>
+      </section>
+
+      <aside class="login-panel" aria-label="登录">
+        <a class="signup-link" href="./signup.html">Sign up</a>
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Access Console</p>
+            <h2>登录工作台</h2>
+          </div>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="切换视觉主题" title="切换视觉主题">
+            <span class="theme-icon"></span>
+          </button>
+        </div>
+
+        <form id="loginForm">
+          <label>
+            <span>账号</span>
+            <input id="email" name="email" type="email" placeholder="creator@example.com" autocomplete="email" required />
+          </label>
+          <label>
+            <span>密钥</span>
+            <input id="password" name="password" type="password" placeholder="输入任意 6 位以上字符" minlength="6" autocomplete="current-password" required />
+          </label>
+
+          <div class="mode-row" aria-label="登录模式">
+            <button class="mode active" type="button" data-mode="creator">创作者</button>
+            <button class="mode" type="button" data-mode="researcher">研究员</button>
+            <button class="mode" type="button" data-mode="curator">策展人</button>
+          </div>
+
+          <div class="signal-card">
+            <div class="signal-copy">
+              <span>身份同步率</span>
+              <strong id="syncValue">37%</strong>
+            </div>
+            <div class="signal-track">
+              <div id="syncBar"></div>
+            </div>
+          </div>
+
+          <button class="submit" type="submit">
+            <span>进入 Orbit</span>
+            <span class="arrow">↗</span>
+          </button>
+          <p class="status" id="status" role="status">拖动星图光点，或输入账号激活页面反馈。</p>
+        </form>
+      </aside>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
